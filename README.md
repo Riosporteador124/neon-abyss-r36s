@@ -4,16 +4,18 @@
 
 **Adaptador de Dani · R7 experimental** · Adaptación experimental de la edición de Windows. Permite apuntar con el stick derecho o disparar con R2 en la dirección del movimiento.
 
+> **PortsDani · 80 % · En revisión.** La guía indica que la versión anterior se retiró temporalmente de PortsDani por fallos durante las partidas. Aquí se ofrece R7 como descarga experimental para pruebas. [Consulta los resultados y las limitaciones](#pruebas-de-r7).
+
 **[Descargar neon-abyss-r36s.zip](https://github.com/Riosporteador124/neon-abyss-r36s/releases/download/r36s-2026-12-27/neon-abyss-r36s.zip)** · [Lanzamientos](https://github.com/Riosporteador124/neon-abyss-r36s/releases)
 
-[Instalación](#instalación) · [Controles](#controles) · [Rendimiento](#compatibilidad-y-rendimiento) · [Partidas y ayuda](#partidas-y-diagnóstico) · [Código](#código-del-adaptador) · [Licencias](#licencias-y-créditos)
+[Instalación](#instalación) · [Controles](#controles) · [Rendimiento](#compatibilidad-y-rendimiento) · [Partidas y ayuda](#partidas-y-diagnóstico) · [Código](#código-del-adaptador) · [Contribuidores](#contribuidores) · [Licencias](#licencias-y-créditos)
 
 > Necesitas tu propia copia del juego. Descarga **neon-abyss-r36s.zip** en Releases. Los archivos automáticos «Source code» de GitHub solo contienen el repositorio. Respalda tus partidas y datos originales antes de instalar.
 
 | Requisito | Detalle |
 |---|---|
 | Edición de entrada | Windows x64 · versión 1.5.3.1 · Unity 2018.4.21f1 con Mono |
-| Sistema | Linux AArch64, ARMv7 y OpenGL ES 3 |
+| Sistema | Linux AArch64, ARMv7, OpenGL ES 3 y texturas ASTC |
 | Adaptador | 146.3 MiB de descarga · 320.8 MiB descomprimido, sin contar tus datos |
 | Espacio de preparación | 5 GiB adicionales a los originales |
 | Carpeta de entrada | `ports/neonabyss/gamedata/` |
@@ -62,6 +64,23 @@ Las letras corresponden a la disposición habitual de R36S. Si tu firmware inter
 
 ## Compatibilidad y rendimiento
 
+| Escena | Mediana en R36S Max |
+|---|---|
+| Nivel 2 | 25,55 FPS |
+| Bar | 33,37 FPS |
+
+El contador puede mostrar 60 FPS como límite. La primera cifra es el rendimiento medido.
+
+### Pruebas de R7
+
+- **Daño mortal** · Al llegar a cero de vida, el personaje regresó al bar.
+- **Puerta de Ares** · Una prueba interna abrió la puerta y descontó medio corazón. Falta atravesarla durante una partida completa.
+- **Cambio de nivel** · Al activar la transición del nivel 1 al 2 en una prueba interna, la generación tardó unos 58 segundos.
+- **Regreso al bar** · Se corrigió la orientación de la imagen al cerrar el panel de mejoras.
+- **Estabilidad** · Persisten picos de memoria y cortes de sonido. Falta repetir una sesión de al menos 46 minutos en la R36S con dArkOS RE donde se informó del cierre.
+
+Las cifras de la guía de PortsDani corresponden a estas escenas. El rendimiento puede variar según la zona, la temperatura y el firmware.
+
 **R7 experimental** · Se ajustó el manejo de logros sin conexión para evitar interrupciones al morir, abrir cofres o usar puertas de sacrificio. Antes de generar salas se liberan recursos. La primera carga puede tardar varios minutos.
 
 - **Imagen** · La superficie es de 640 × 480. En la Max se estira a 720 × 720, por lo que los objetos se ven más altos. Se ampliaron las opciones del menú principal.
@@ -82,6 +101,8 @@ Las rutas de esta sección parten de `ports/neonabyss/`. Conserva **`game/SavesD
 | Aparece «Unity incorrecto» | Comprueba el instalador ARMv7 de Unity 2018.4.21f1. |
 | La preparación parece detenida | Consulta `reports/install.status` y el espacio libre antes de reiniciar. |
 | El juego vuelve a Ports | Guarda `reports/ports.log` antes de volver a abrirlo. Comprueba ARMv7, GLES 3 y el perfil gráfico. |
+
+Antes de abrir el juego de nuevo, copia `neonabyss/log.txt` y `neonabyss/reports/ports.log` para conservar el registro del fallo.
 
 ## Verificar la descarga
 
@@ -114,9 +135,34 @@ La carpeta [src/](src/) recoge archivos del adaptador para consulta. El ZIP de R
 
 Para [informar de un problema](https://github.com/Riosporteador124/neon-abyss-r36s/issues), indica consola, firmware, versión del adaptador, edición de entrada y pasos para reproducirlo. Adjunta solo el fragmento pertinente del registro después de quitar datos personales. Evita subir archivos del juego o partidas.
 
+<details>
+<summary>Plantilla para informar de un problema</summary>
+
+```text
+Juego y revisión del adaptador —
+Modelo de consola y firmware —
+Versión del juego original —
+Preparación en consola o Windows —
+Instalación nueva o actualización —
+Zona, misión o menú donde ocurrió —
+Tiempo aproximado desde que abrí el juego —
+Pasos para repetir el problema —
+Resultado esperado y qué ocurrió —
+FPS medidos, si corresponde —
+Registro o captura adjunta —
+```
+
+</details>
+
+## Contribuidores
+
+- **[Dani](https://github.com/Riosporteador124)** · Autor y responsable de la adaptación.
+- **ChatGPT (OpenAI)** · Asistencia con IA en la revisión técnica y la documentación.
+- **Gemini (Google)** · Asistencia con IA durante el desarrollo del proyecto.
+
 ## Licencias y créditos
 
-**Adaptación de Dani (Riosporteador124)** · Proyecto independiente. Los nombres y recursos del juego pertenecen a sus respectivos titulares. Los avisos de cada componente se conservan por separado.
+Este proyecto es independiente. Los nombres y recursos del juego pertenecen a sus respectivos titulares. Los avisos de cada componente se conservan por separado.
 
 - **Herramientas** · [PortMaster-Unity](avisos/licenses/PortMaster-Unity.txt) de wild1walker y [Mono.Cecil](avisos/licenses/Mono.Cecil.txt) incluyen sus textos MIT. Consulta también [HLSLcc](avisos/licenses/HLSLcc.txt), [Python](avisos/licenses/Python.txt) y [7-Zip](avisos/licenses/7-Zip.txt).
 - **Gráficos, entrada y sistema** · [SDL2](avisos/licenses/SDL2.txt), [ARM Mali](avisos/licenses/libMali.txt), [libdrm](avisos/licenses/libdrm2.txt), [glibc](avisos/licenses/glibc.txt) y [libstdc++](avisos/licenses/libstdc++-armhf.txt).
