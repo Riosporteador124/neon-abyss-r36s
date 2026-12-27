@@ -8,6 +8,10 @@
 
 **[Descargar neon-abyss-r36s.zip](https://github.com/Riosporteador124/neon-abyss-r36s/releases/download/r36s-2026-12-27/neon-abyss-r36s.zip)** · [Lanzamientos](https://github.com/Riosporteador124/neon-abyss-r36s/releases)
 
+**[Comprar Neon Abyss en Steam](https://store.steampowered.com/app/788100/?l=spanish)**
+
+> **Antes de comprar** · R7 es experimental y requiere la versión `1.5.3.1` de Windows x64. Comprueba que tienes acceso a esa versión y revisa las [pruebas pendientes](#pruebas-de-r7).
+
 [Instalación](#instalación) · [Controles](#controles) · [Rendimiento](#compatibilidad-y-rendimiento) · [Partidas y ayuda](#partidas-y-diagnóstico) · [Código](#código-del-adaptador) · [Contribuidores](#contribuidores) · [Licencias](#licencias-y-créditos)
 
 > Necesitas tu propia copia del juego. Descarga **neon-abyss-r36s.zip** en Releases. Los archivos automáticos «Source code» de GitHub solo contienen el repositorio. Respalda tus partidas y datos originales antes de instalar.
@@ -15,6 +19,7 @@
 | Requisito | Detalle |
 |---|---|
 | Edición de entrada | Windows x64 · versión 1.5.3.1 · Unity 2018.4.21f1 con Mono |
+| Firmware compatible | **DavOS** · Compatibilidad indicada por Dani |
 | Sistema | Linux AArch64, ARMv7, OpenGL ES 3 y texturas ASTC |
 | Adaptador | 146.3 MiB de descarga · 320.8 MiB descomprimido, sin contar tus datos |
 | Espacio de preparación | 5 GiB adicionales a los originales |
