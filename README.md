@@ -2,46 +2,125 @@
 
 ![Dani · Neon Abyzs · R36S Port](portada.webp)
 
-**Adaptador de Dani · R7 experimental** · [Código del adaptador](src/) · [SHA-256 del ZIP](SHA256SUMS.txt)
-
-> Necesitas tu propia copia del juego. Conserva los originales y una copia de tus partidas en el PC antes de preparar o actualizar el port.
+**Adaptador de Dani · R7 experimental** · Adaptación experimental de la edición de Windows. Permite apuntar con el stick derecho o disparar con R2 en la dirección del movimiento.
 
 **[Descargar neon-abyss-r36s.zip](https://github.com/Riosporteador124/neon-abyss-r36s/releases/download/r36s-2026-12-27/neon-abyss-r36s.zip)** · [Lanzamientos](https://github.com/Riosporteador124/neon-abyss-r36s/releases)
 
-Neon Abyss 1.5.3.1 para Windows x64, Unity 2018.4.21f1 con Mono. Adaptador experimental R7 para R36S y R36S Max con Linux AArch64, soporte ARMv7 y GLES 3. No incluye el juego, sus partidas ni los bancos de sonido.
+[Instalación](#instalación) · [Controles](#controles) · [Rendimiento](#compatibilidad-y-rendimiento) · [Partidas y ayuda](#partidas-y-diagnóstico) · [Código](#código-del-adaptador) · [Licencias](#licencias-y-créditos)
+
+> Necesitas tu propia copia del juego. Descarga **neon-abyss-r36s.zip** en Releases. Los archivos automáticos «Source code» de GitHub solo contienen el repositorio. Respalda tus partidas y datos originales antes de instalar.
+
+| Requisito | Detalle |
+|---|---|
+| Edición de entrada | Windows x64 · versión 1.5.3.1 · Unity 2018.4.21f1 con Mono |
+| Sistema | Linux AArch64, ARMv7 y OpenGL ES 3 |
+| Adaptador | 146.3 MiB de descarga · 320.8 MiB descomprimido, sin contar tus datos |
+| Espacio de preparación | 5 GiB adicionales a los originales |
+| Carpeta de entrada | `ports/neonabyss/gamedata/` |
 
 ## Instalación
 
-1. Descomprime Neon Abyss.sh y la carpeta neonabyss en el directorio de Ports.
-2. Copia las carpetas originales NeonAbyss_Data y MonoBleedingEdge en neonabyss/gamedata. No hace falta copiar Plugins, el ejecutable de Windows ni las DLL de Steam. Se verifica la revisión exacta de los datos.
-3. Deja al menos 5 GiB libres además de los originales. La primera apertura prepara los recursos y muestra el progreso. Select + Start cancela y al volver a abrir se reutilizan las etapas completas. El módulo de ejecución ARM de Unity se obtiene de su servidor oficial. Para prepararlo sin conexión, coloca UnitySetup-Android-Support-for-Editor-2018.4.21f1.exe en gamedata.
-4. En Windows también puedes ejecutar Preparar en Windows.cmd desde la carpeta neonabyss y copiar el resultado a Ports. La preparación es más rápida en el PC y evita que la conversión use la memoria de la consola.
-5. Para actualizar, extrae encima sin borrar game ni saves. Conserva las partidas en neonabyss/game/SavesDir y las preferencias en neonabyss/saves. Para una instalación R6 ya preparada, extrae el adaptador encima y deja 600 MiB libres. La primera apertura actualiza el código local sin volver a convertir el juego. Si tienes el paquete completo, también puedes extraer la versión completa R7 encima. Los registros están en reports.
+1. Descomprime el adaptador en `ports/`. El archivo `.sh` y la carpeta `neonabyss/` deben quedar al mismo nivel.
+2. Copia desde Windows **las dos carpetas completas** indicadas abajo. Respeta mayúsculas y minúsculas. El ejecutable de Windows y sus complementos no son necesarios.
+3. Deja **5 GiB libres adicionales** a los datos originales en la unidad donde vas a preparar el juego. Elige uno de los dos métodos.
 
-## Cambios de R7
+| Datos originales | Destino desde la carpeta del port |
+|---|---|
+| Recursos de Unity | `gamedata/NeonAbyss_Data/` |
+| Mono | `gamedata/MonoBleedingEdge/` |
 
-R7 conserva la navegación y el disparo de R6. En modo sin conexión se omiten los avisos de logros de Steam para que el daño mortal, las puertas de sacrificio y los cofres sigan su curso. Antes de generar las salas se liberan recursos que ya no se usan. Puede tardar al cambiar de nivel. Si se cierra, guarda reports/ports.log antes de abrir el juego otra vez.
+**Desde Windows** · Ejecuta `neonabyss/Preparar en Windows.cmd` con las herramientas incluidas. Espera la confirmación y copia el lanzador y la carpeta preparada a Ports. Es la opción recomendada si la consola tiene poco espacio.
 
-## Gráficos de 32 bits
+**Desde la consola** · Abre el juego desde Ports. El preparador comprueba los datos, obtiene el módulo ARMv7, convierte los recursos y valida el resultado. Select + Start cancela la preparación. Al volver a abrir se aprovechan las etapas completadas.
 
-En RK3326 con Linux 4.4, KMSDRM y Mali-G31 r13p0 compatible, el juego carga las bibliotecas ARMhf incluidas de SDL2, EGL, GLES, GBM, libdrm y libstdc++. En los demás perfiles utiliza los gráficos del firmware. Los cambios solo afectan al proceso del juego. Si falla el arranque, envía neonabyss/log.txt o neonabyss/reports/ports.log antes de volver a abrirlo. La línea NEONABYSS_GRAPHICS identifica el perfil elegido.
+**Sin conexión** · Coloca `UnitySetup-Android-Support-for-Editor-2018.4.21f1.exe` en `neonabyss/gamedata/`. El preparador comprueba la versión del módulo. Con conexión puede obtenerlo del servidor oficial de Unity.
 
-## Controles de la R36S Max con el mapa de PortMaster
+## Controles
 
-En los menús, la cruceta tiene prioridad sobre la palanca izquierda. Pulsa una vez para avanzar una opción o mantén la dirección para repetir. El botón inferior acepta y el derecho vuelve.
-En partida, muévete con la cruceta o la palanca izquierda. La palanca derecha apunta y dispara en cualquier dirección. Con R2 también puedes disparar hacia donde te mueves, incluidas las diagonales. Si sueltas la dirección, R2 conserva la última. La palanca derecha tiene prioridad al apuntar.
-Botón inferior o L1 para saltar. Botón derecho para lanzar una bomba. Botón izquierdo para interactuar. R1 activa la habilidad. Start abre la pausa. Select muestra el mapa. R3 activa u oculta los FPS reales y el límite, ocultos al iniciar. Select + Start sale.
+Las letras corresponden a la disposición habitual de R36S. Si tu firmware intercambia las letras, guíate por la posición física con el perfil predeterminado de PortMaster.
 
-## Pantalla y memoria
+| Control | Acción |
+|---|---|
+| Cruceta o stick izquierdo | Moverse, incluidas diagonales. En los menús la cruceta tiene prioridad. |
+| Stick derecho | Apuntar y disparar en cualquier dirección |
+| R2 | Disparar en la dirección de movimiento. Si sueltas la dirección, conserva la última. |
+| B · inferior | Aceptar en menús o saltar en partida |
+| A · derecho | Volver en menús o lanzar una bomba en partida |
+| Y · izquierdo | Interactuar |
+| X · superior | Cambiar de objeto o activar la acción `Passive` según el contexto |
+| L1 | Saltar en partida o ir a la pestaña anterior |
+| R1 | Habilidad principal o pestaña siguiente |
+| L2 | El adaptador lo asigna a `Bomb` y `Ability2`. El efecto depende de la acción que consulte el juego. |
+| Start | Pausa |
+| Select | Mapa |
+| R3 (pulsar el stick derecho) | Mostrar u ocultar los FPS. El contador empieza oculto. |
+| Select + Start | Salir del juego. Guarda antes de cerrar. |
 
-El port usa una superficie de 640 × 480 para la R36S. En la Max la salida se estira hasta 720 × 720 y los objetos se ven más altos. Las opciones principales del menú están ampliadas. En equipos compatibles con poca RAM se usa zram temporal durante la partida si el dispositivo está libre. El lanzador la retira al cerrar y deja intactos los ajustes de frecuencia y la memoria de intercambio del sistema. La primera carga al empezar la partida puede tardar varios minutos.
+**Apuntar sin moverte** · Inclina el stick derecho hacia el objetivo. Tiene prioridad sobre R2 y el movimiento. Para seguir disparando en una dirección fija, mantenla con R2 y suelta la cruceta. En los menús, una pulsación avanza una opción y mantenerla repite el desplazamiento.
 
-## Limitaciones de esta revisión experimental
+[Consultar el código del mando](src/neonabyss/source/NeonAbyssPad.cs)
 
-Se omiten los vídeos de los logotipos y la cinemática de apertura tras elegir la dificultad. Sin servicios de Steam, logros en línea ni DLC. La adaptación del sonido utiliza las muestras de tu copia y no reproduce todas las transiciones dinámicas del mezclador de PC. Puede haber cortes al cargar. La preparación íntegra en la propia consola, las fases posteriores y la R36S estándar aún requieren pruebas.
+## Compatibilidad y rendimiento
+
+**R7 experimental** · Se ajustó el manejo de logros sin conexión para evitar interrupciones al morir, abrir cofres o usar puertas de sacrificio. Antes de generar salas se liberan recursos. La primera carga puede tardar varios minutos.
+
+- **Imagen** · La superficie es de 640 × 480. En la Max se estira a 720 × 720, por lo que los objetos se ven más altos. Se ampliaron las opciones del menú principal.
+- **Memoria** · En equipos compatibles de poca RAM el script puede activar 768 MiB de zram temporal si el dispositivo está libre. Al cerrar retira la que creó. Mantiene las frecuencias del firmware.
+- **Audio y vídeo** · Se usan las muestras de tu copia. Algunas transiciones de audio difieren de PC y puede haber cortes al cargar. Se omiten los vídeos de logotipos y la cinemática tras elegir dificultad.
+- **Alcance** · Sin servicios de Steam, logros en línea ni DLC. La preparación completa en la consola, las fases posteriores y la R36S estándar siguen pendientes de pruebas.
+
+En RK3326 con Linux 4.4, KMSDRM y Mali-G31 r13p0 compatible se seleccionan las bibliotecas gráficas ARMhf locales. Otros perfiles conservan los controladores del firmware. Busca `NEONABYSS_GRAPHICS` en `reports/ports.log` para identificar el perfil.
+
+## Partidas y diagnóstico
+
+Las rutas de esta sección parten de `ports/neonabyss/`. Conserva **`game/SavesDir/`** para las partidas y **`saves/`** para las preferencias. Para actualizar desde R6 deja 600 MiB libres, extrae R7 encima y mantén `game/` y `saves/`. La primera apertura actualiza el código local sin repetir toda la conversión.
+
+| Síntoma | Qué revisar |
+|---|---|
+| Falta una carpeta de Windows | Comprueba que `NeonAbyss_Data/` está directamente en `gamedata/`. |
+| El preparador rechaza un archivo | Revisa `reports/instalacion.log` y recupera el archivo de la compilación indicada. |
+| Aparece «Unity incorrecto» | Comprueba el instalador ARMv7 de Unity 2018.4.21f1. |
+| La preparación parece detenida | Consulta `reports/install.status` y el espacio libre antes de reiniciar. |
+| El juego vuelve a Ports | Guarda `reports/ports.log` antes de volver a abrirlo. Comprueba ARMv7, GLES 3 y el perfil gráfico. |
+
+## Verificar la descarga
+
+Compara el resultado con [SHA256SUMS.txt](SHA256SUMS.txt) antes de descomprimir. Si difiere, vuelve a descargar el ZIP de esta revisión.
+
+<details>
+<summary>Comandos para Windows y Linux</summary>
+
+Desde la carpeta de descargas, en PowerShell
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\neon-abyss-r36s.zip'
+```
+
+En Linux
+
+```bash
+sha256sum neon-abyss-r36s.zip
+```
+
+SHA-256 del adaptador · `12bfc63c2a9fb79894b125134397e0f688e86c13c089b52e0e3b95afd6cec7b0`
+
+</details>
 
 ## Código del adaptador
 
-[Ver el lanzador](src/Neon%20Abyss.sh) · [Explorar los scripts y la configuración](src/)
+[Lanzador](src/Neon%20Abyss.sh) · [Preparador](src/neonabyss/preparar.py) · [Sesión](src/neonabyss/launch.sh) · [Memoria](src/neonabyss/compat/memory-session.sh) · [Compatibilidad](src/neonabyss/compat/portcompat.sh)
 
-La carpeta `src/` contiene los scripts del adaptador. Para instalarlo necesitas el ZIP completo con los binarios y las bibliotecas de ejecución.
+La carpeta [src/](src/) recoge archivos del adaptador para consulta. El ZIP de Releases incluye además los ejecutables, bibliotecas y herramientas de esta revisión.
+
+Para [informar de un problema](https://github.com/Riosporteador124/neon-abyss-r36s/issues), indica consola, firmware, versión del adaptador, edición de entrada y pasos para reproducirlo. Adjunta solo el fragmento pertinente del registro después de quitar datos personales. Evita subir archivos del juego o partidas.
+
+## Licencias y créditos
+
+**Adaptación de Dani (Riosporteador124)** · Proyecto independiente. Los nombres y recursos del juego pertenecen a sus respectivos titulares. Los avisos de cada componente se conservan por separado.
+
+- **Herramientas** · [PortMaster-Unity](avisos/licenses/PortMaster-Unity.txt) de wild1walker y [Mono.Cecil](avisos/licenses/Mono.Cecil.txt) incluyen sus textos MIT. Consulta también [HLSLcc](avisos/licenses/HLSLcc.txt), [Python](avisos/licenses/Python.txt) y [7-Zip](avisos/licenses/7-Zip.txt).
+- **Gráficos, entrada y sistema** · [SDL2](avisos/licenses/SDL2.txt), [ARM Mali](avisos/licenses/libMali.txt), [libdrm](avisos/licenses/libdrm2.txt), [glibc](avisos/licenses/glibc.txt) y [libstdc++](avisos/licenses/libstdc++-armhf.txt).
+- **Otros avisos del ZIP** · Consulta `tools/windows/dotnet/ThirdPartyNotices.txt` y `console-preparer/CPYTHON-LICENSE.txt`.
+- **Audio** · [python-fsb5](avisos/licenses/python-fsb5.txt), de Simon Pinfold, incluye la licencia MIT.
+
+[Ver los avisos incluidos](avisos/) · [Volver a los controles](#controles)
