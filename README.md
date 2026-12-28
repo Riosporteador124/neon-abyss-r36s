@@ -1,18 +1,25 @@
-# Neon Abyss · R36S y R36S Max
+<h1 align="center">Neon Abyss</h1>
+<p align="center"><strong>Port por Dani · R36S y R36S Max</strong><br>PC · R7 · En pruebas · ≈ 29,5 FPS estimados</p>
+<p align="center">
+  <a href="https://github.com/Riosporteador124/neon-abyss-r36s/releases/tag/r36s-2026-12-27"><img src="portada.webp" width="620" alt="Dani · Neon Abyzs · R36S Port"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Riosporteador124/neon-abyss-r36s/releases/download/r36s-2026-12-27/neon-abyss-r36s.zip"><img src="https://img.shields.io/badge/Descargar_port-ZIP-c81f35?style=for-the-badge" alt="Descargar port en ZIP"></a>
+  <a href="https://riosporteador124.github.io/ports-by-dani/#ports"><img src="https://img.shields.io/badge/Ports_by_Dani-Catálogo-24292f?style=for-the-badge" alt="Catálogo de Ports by Dani"></a>
+</p>
+<p align="center"><a href="#instalación">Instalación</a> · <a href="#controles">Controles</a> · <a href="#partidas-y-diagnóstico">Ayuda</a> · <a href="https://github.com/Riosporteador124/neon-abyss-r36s/releases/tag/r36s-2026-12-27">Ver release</a></p>
 
-![Dani · Neon Abyzs · R36S Port](portada.webp)
+**Sistemas compatibles según Dani** · dArkOSClone · ArkOSClone · dArkOSRE · dArkOSEN · DavOS
 
-**Adaptador de Dani · R7 experimental** · Adaptación experimental de la edición de Windows. Permite apuntar con el stick derecho o disparar con R2 en la dirección del movimiento.
+**Port de Dani · R7 experimental** · Adaptación experimental de la edición de Windows. Permite apuntar con el stick derecho o disparar con R2 en la dirección del movimiento.
 
 > **PortsDani · 80 % · En revisión.** La guía indica que la versión anterior se retiró temporalmente de PortsDani por fallos durante las partidas. Aquí se ofrece R7 como descarga experimental para pruebas. [Consulta los resultados y las limitaciones](#pruebas-de-r7).
-
-**[Descargar neon-abyss-r36s.zip](https://github.com/Riosporteador124/neon-abyss-r36s/releases/download/r36s-2026-12-27/neon-abyss-r36s.zip)** · [Lanzamientos](https://github.com/Riosporteador124/neon-abyss-r36s/releases)
 
 **[Comprar Neon Abyss en Steam](https://store.steampowered.com/app/788100/?l=spanish)**
 
 > **Antes de comprar** · R7 es experimental y requiere la versión `1.5.3.1` de Windows x64. Comprueba que tienes acceso a esa versión y revisa las [pruebas pendientes](#pruebas-de-r7).
 
-[Instalación](#instalación) · [Controles](#controles) · [Rendimiento](#compatibilidad-y-rendimiento) · [Partidas y ayuda](#partidas-y-diagnóstico) · [Código](#código-del-adaptador) · [Contribuidores](#contribuidores) · [Licencias](#licencias-y-créditos)
+[Rendimiento](#compatibilidad-y-rendimiento) · [Código](#código-del-port) · [Contribuidores](#contribuidores) · [Licencias](#licencias-y-créditos)
 
 > Necesitas tu propia copia del juego. Descarga **neon-abyss-r36s.zip** en Releases. Los archivos automáticos «Source code» de GitHub solo contienen el repositorio. Respalda tus partidas y datos originales antes de instalar.
 
@@ -21,13 +28,13 @@
 | Edición de entrada | Windows x64 · versión 1.5.3.1 · Unity 2018.4.21f1 con Mono |
 | Firmware compatible | **DavOS** · Compatibilidad indicada por Dani |
 | Sistema | Linux AArch64, ARMv7, OpenGL ES 3 y texturas ASTC |
-| Adaptador | 146.3 MiB de descarga · 320.8 MiB descomprimido, sin contar tus datos |
+| Port | 146.3 MiB de descarga · 320.8 MiB descomprimido, sin contar tus datos |
 | Espacio de preparación | 5 GiB adicionales a los originales |
 | Carpeta de entrada | `ports/neonabyss/gamedata/` |
 
 ## Instalación
 
-1. Descomprime el adaptador en `ports/`. El archivo `.sh` y la carpeta `neonabyss/` deben quedar al mismo nivel.
+1. Descomprime el port en `ports/`. El archivo `.sh` y la carpeta `neonabyss/` deben quedar al mismo nivel.
 2. Copia desde Windows **las dos carpetas completas** indicadas abajo. Respeta mayúsculas y minúsculas. El ejecutable de Windows y sus complementos no son necesarios.
 3. Deja **5 GiB libres adicionales** a los datos originales en la unidad donde vas a preparar el juego. Elige uno de los dos métodos.
 
@@ -57,7 +64,7 @@ Las letras corresponden a la disposición habitual de R36S. Si tu firmware inter
 | X · superior | Cambiar de objeto o activar la acción `Passive` según el contexto |
 | L1 | Saltar en partida o ir a la pestaña anterior |
 | R1 | Habilidad principal o pestaña siguiente |
-| L2 | El adaptador lo asigna a `Bomb` y `Ability2`. El efecto depende de la acción que consulte el juego. |
+| L2 | El port lo asigna a `Bomb` y `Ability2`. El efecto depende de la acción que consulte el juego. |
 | Start | Pausa |
 | Select | Mapa |
 | R3 (pulsar el stick derecho) | Mostrar u ocultar los FPS. El contador empieza oculto. |
@@ -128,23 +135,23 @@ En Linux
 sha256sum neon-abyss-r36s.zip
 ```
 
-SHA-256 del adaptador · `12bfc63c2a9fb79894b125134397e0f688e86c13c089b52e0e3b95afd6cec7b0`
+SHA-256 del port · `12bfc63c2a9fb79894b125134397e0f688e86c13c089b52e0e3b95afd6cec7b0`
 
 </details>
 
-## Código del adaptador
+## Código del port
 
 [Lanzador](src/Neon%20Abyss.sh) · [Preparador](src/neonabyss/preparar.py) · [Sesión](src/neonabyss/launch.sh) · [Memoria](src/neonabyss/compat/memory-session.sh) · [Compatibilidad](src/neonabyss/compat/portcompat.sh)
 
-La carpeta [src/](src/) recoge archivos del adaptador para consulta. El ZIP de Releases incluye además los ejecutables, bibliotecas y herramientas de esta revisión.
+La carpeta [src/](src/) recoge archivos del port para consulta. El ZIP de Releases incluye además los ejecutables, bibliotecas y herramientas de esta revisión.
 
-Para [informar de un problema](https://github.com/Riosporteador124/neon-abyss-r36s/issues), indica consola, firmware, versión del adaptador, edición de entrada y pasos para reproducirlo. Adjunta solo el fragmento pertinente del registro después de quitar datos personales. Evita subir archivos del juego o partidas.
+Para [informar de un problema](https://github.com/Riosporteador124/neon-abyss-r36s/issues), indica consola, firmware, versión del port, edición de entrada y pasos para reproducirlo. Adjunta solo el fragmento pertinente del registro después de quitar datos personales. Evita subir archivos del juego o partidas.
 
 <details>
 <summary>Plantilla para informar de un problema</summary>
 
 ```text
-Juego y revisión del adaptador —
+Juego y revisión del port —
 Modelo de consola y firmware —
 Versión del juego original —
 Preparación en consola o Windows —
