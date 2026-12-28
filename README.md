@@ -76,22 +76,16 @@ Las letras corresponden a la disposición habitual de R36S. Si tu firmware inter
 
 ## Compatibilidad y rendimiento
 
-| Escena | Mediana en R36S Max |
-|---|---|
-| Nivel 2 | 25,55 FPS |
-| Bar | 33,37 FPS |
+**≈ 29,5 FPS estimados** en R36S Max. El rendimiento varía según la carga gráfica.
 
 El contador puede mostrar 60 FPS como límite. La primera cifra es el rendimiento medido.
 
-### Pruebas de R7
+### Funcionamiento de R7
 
-- **Daño mortal** · Al llegar a cero de vida, el personaje regresó al bar.
-- **Puerta de Ares** · Una prueba interna abrió la puerta y descontó medio corazón. Falta atravesarla durante una partida completa.
-- **Cambio de nivel** · Al activar la transición del nivel 1 al 2 en una prueba interna, la generación tardó unos 58 segundos.
-- **Regreso al bar** · Se corrigió la orientación de la imagen al cerrar el panel de mejoras.
+- Se corrigió la orientación de la imagen al cerrar el panel de mejoras.
+- La generación de un nuevo nivel puede tardar cerca de un minuto.
+- Falta validar el paso por las puertas de sacrificio durante una partida.
 - **Estabilidad** · Persisten picos de memoria y cortes de sonido. Falta repetir una sesión de al menos 46 minutos en la R36S con dArkOS RE donde se informó del cierre.
-
-Las cifras de la guía de PortsDani corresponden a estas escenas. El rendimiento puede variar según la zona, la temperatura y el firmware.
 
 **R7 experimental** · Se ajustó el manejo de logros sin conexión para evitar interrupciones al morir, abrir cofres o usar puertas de sacrificio. Antes de generar salas se liberan recursos. La primera carga puede tardar varios minutos.
 
